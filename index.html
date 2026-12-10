@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #nav button.on{opacity:1;background:var(--cream);color:var(--burg)}
 /* STORY */
 #story{justify-content:flex-start}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5rem 1.5rem 7rem;text-align:center;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5rem 1.5rem 4rem;text-align:center;overflow:hidden}
 .slide.on{opacity:1;z-index:2}
 .slide .bg{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(28px) brightness(.4) saturate(1.2);transform:scale(1.1);transition:transform 9s linear}
 .slide.on .bg{transform:scale(1.3)}
@@ -54,16 +54,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #prog i{flex:1;height:3px;background:#ffffff33;border-radius:3px;overflow:hidden;cursor:pointer}
 #prog i b{display:block;height:100%;width:0;background:var(--cream);transition:width .6s}
 #prog i.done b{width:100%}
-#storyEnd{position:absolute;bottom:5.2rem;z-index:10}
-/* PLAYER */
-#player{position:fixed;left:50%;bottom:calc(.8rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:none;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:99px;background:#1a0710cc;backdrop-filter:blur(14px);border:1px solid #ffffff22;max-width:96vw}
-#player .np{font-size:.75rem;min-width:0;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#player .np small{display:block;color:var(--pink);font-size:.6rem}
-#player button{font-size:1.1rem;padding:.3rem .5rem}
-#player input{width:70px;accent-color:var(--pink)}
-.eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.eq i{width:3px;background:var(--pink);height:4px}
-.playing .eq i{animation:eq .8s infinite alternate}.eq i:nth-child(2){animation-delay:.2s!important}.eq i:nth-child(3){animation-delay:.4s!important}
-@keyframes eq{to{height:14px}}
+#storyEnd{position:absolute;bottom:1.5rem;z-index:10}
+/* MUTE */
+#mute{position:fixed;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom));z-index:30;display:none;width:42px;height:42px;border-radius:50%;background:#1a0710cc;backdrop-filter:blur(14px);border:1px solid #ffffff22;font-size:1.1rem}
 /* STATS */
 #stats{justify-content:flex-start;overflow-y:auto;scroll-snap-type:y mandatory;padding:0}
 .card{min-height:100vh;min-height:100dvh;width:100%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 1.5rem;opacity:0;transform:translateY(40px) scale(.97);transition:all .9s}
@@ -94,7 +87,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .conf{position:fixed;pointer-events:none;z-index:50;font-size:1.4rem;animation:conf 1.4s forwards}
 @keyframes conf{to{transform:translate(var(--x),-60vh) rotate(360deg);opacity:0}}
 /* FINALE */
-#finale{padding:5rem 1.5rem 7rem;overflow-y:auto;justify-content:flex-start;text-align:center;background:radial-gradient(circle,#5a1428,#14040a)}
+#finale{padding:5rem 1.5rem 3rem;overflow-y:auto;justify-content:flex-start;text-align:center;background:radial-gradient(circle,#5a1428,#14040a)}
 #finale h1{font-size:clamp(2.2rem,8vw,4.5rem);margin:1rem 0}
 .letter{max-width:40rem;margin:1rem auto;padding:2rem;border-radius:6px;background:var(--cream);color:#3a1520;font-family:var(--serif);font-size:1.15rem;line-height:1.9;text-align:left;white-space:pre-wrap;box-shadow:0 30px 80px #000a}
 .letter.todo{border:3px dashed var(--hot);font-weight:700}
@@ -134,14 +127,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <!-- FINALE -->
 <section class="screen" id="finale"></section>
 
-<!-- MUSIC PLAYER -->
-<div id="player">
-  <button id="pPrev" aria-label="Previous track">⏮</button>
-  <button id="pPlay" aria-label="Play or pause">▶</button>
-  <button id="pNext" aria-label="Next track">⏭</button>
-  <div class="np"><span class="eq"><i></i><i></i><i></i></span> <span id="pTitle"></span><small id="pArtist"></small></div>
-  <input type="range" id="pVol" min="0" max="1" step="0.05" value="0.7" aria-label="Volume">
-</div>
+<button id="mute" aria-label="Mute or unmute music">🔊</button>
 
 <script>
 /* =====================================================================
@@ -170,15 +156,8 @@ const CONFIG = {
   ],
 
   // ---------- MUSIC ----------
-  // src = path to YOUR OWN audio file, e.g. "music/memories.mp3" (put files next to this page).
-  // Tracks whose src still says INSERT are skipped automatically.
-  tracks: [
-    { title: "Memories",              artist: "Kid Cudi",            src: "music/memories.mp3" },
-    { title: "Please Don't Judge Me", artist: "Chris Brown",         src: "INSERT AUDIO FILE PATH HERE" },
-    { title: "Red Eye",               artist: "Kid Cudi",            src: "INSERT AUDIO FILE PATH HERE" },
-    { title: "Can You Love Me Again", artist: "John Newman",         src: "INSERT AUDIO FILE PATH HERE" },
-    { title: "Need To Know",          artist: "Dance à la Plage",    src: "INSERT AUDIO FILE PATH HERE" }
-  ],
+  // No files needed: the page plays its own soft piano. Set to false to turn it off completely.
+  music: true,
 
   // ---------- SECTION 2: STATS ----------
   // value: a NUMBER animates up. Text (or "INSERT ...") is shown as-is. suffix e.g. "+".
@@ -238,6 +217,7 @@ const STAGES = [["story","Our Story"],["stats","Wrapped"],["games","Games"],["fi
 function go(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
   document.body.dataset.mode = (id === "stats" || id === "games") ? "wrapped" : "story";
+  Music.mood(id);
   const nav = $("#nav");
   nav.style.display = id === "intro" ? "none" : "flex";
   nav.innerHTML = STAGES.map(([k, l]) => `<button class="${k === id ? "on" : ""}" data-go="${k}">${l}</button>`).join("");
@@ -250,7 +230,7 @@ $("#nav").addEventListener("click", e => { const k = e.target.dataset.go; if (k)
 $("#introEyebrow").textContent = CONFIG.intro.eyebrow;
 $("#introTitle").textContent = CONFIG.intro.title;
 $("#introSub").textContent = CONFIG.intro.subtitle;
-$("#startBtn").onclick = () => { $("#player").style.display = "flex"; go("story"); playTrack(firstPlayable(0, 1), true); show(0); };
+$("#startBtn").onclick = () => { Music.start(); go("story"); show(0); };
 
 /* ---------- slideshow ---------- */
 const mem = CONFIG.memories; let cur = 0;
@@ -281,25 +261,40 @@ let tx = null;
 $("#story").addEventListener("touchstart", e => tx = e.touches[0].clientX, { passive: true });
 $("#story").addEventListener("touchend", e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); tx = null; });
 
-/* ---------- music ---------- */
-const T = CONFIG.tracks, audio = new Audio(); let ti = 0, wantPlay = false;
-audio.volume = .7;
-const playable = i => !isPH(T[i].src);
-function firstPlayable(from, dir) { for (let k = 0; k < T.length; k++) { const i = (from + dir * k + T.length * 9) % T.length; if (playable(i)) return i; } return -1; }
-function label() { const t = T[ti] || {}; $("#pTitle").textContent = t.title || "No track"; $("#pArtist").textContent = t.artist || ""; $("#player").classList.toggle("playing", wantPlay && !audio.paused); $("#pPlay").textContent = wantPlay ? "⏸" : "▶"; }
-function playTrack(i, fromStart) {
-  if (i < 0) { ti = 0; label(); toast("Music: add your audio file paths in CONFIG.tracks"); return; }
-  ti = i; audio.src = T[ti].src; wantPlay = true;
-  audio.volume = 0; audio.play().then(() => fade(+$("#pVol").value)).catch(() => { wantPlay = false; toast("Couldn't play — check the file path in CONFIG.tracks"); label(); });
-  label();
-}
-function fade(to) { clearInterval(fade.t); fade.t = setInterval(() => { const d = to - audio.volume; if (Math.abs(d) < .03) { audio.volume = to; clearInterval(fade.t); } else audio.volume = Math.max(0, Math.min(1, audio.volume + d * .15)); }, 60); }
-function step(dir) { const n = firstPlayable(ti + dir, dir); if (n < 0) return toast("No playable tracks yet"); playTrack(n); }
-audio.onended = () => step(1);
-$("#pNext").onclick = () => step(1); $("#pPrev").onclick = () => step(-1);
-$("#pPlay").onclick = () => { if (audio.paused) { if (!audio.src) return playTrack(firstPlayable(0, 1)); wantPlay = true; audio.play().catch(() => {}); } else { wantPlay = false; audio.pause(); } label(); };
-$("#pVol").oninput = e => { audio.volume = +e.target.value; };
-audio.onplay = audio.onpause = label;
+/* ---------- music: built-in soft piano (no audio files) ---------- */
+const Music = {
+  ctx: null, master: null, muted: false, timer: null, step: 0, kind: null,
+  PROG: [[57,60,64],[53,57,60],[48,52,55],[55,59,62]],            // Am - F - C - G
+  hz: m => 440 * Math.pow(2, (m - 69) / 12),
+  start() {
+    if (!CONFIG.music || this.ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const c = this.ctx = new AC(); this.master = c.createGain(); this.master.gain.value = .35;
+    const d = c.createDelay(); d.delayTime.value = .38; const fb = c.createGain(); fb.gain.value = .4;
+    d.connect(fb); fb.connect(d); this.master.connect(c.destination); this.master.connect(d); d.connect(c.destination);
+    $("#mute").style.display = "block"; this.mood("story");
+  },
+  note(m, dur, vol) {
+    const c = this.ctx, t = c.currentTime, f = this.hz(m), g = c.createGain();
+    [["triangle", f, 1], ["sine", f * 2, .25]].forEach(([type, fr, k]) => { const o = c.createOscillator(); o.type = type; o.frequency.value = fr; const h = c.createGain(); h.gain.value = k; o.connect(h); h.connect(g); o.start(t); o.stop(t + dur + .1); });
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur); g.connect(this.master);
+  },
+  mood(screen) {
+    if (!this.ctx) return;
+    const kind = (screen === "stats" || screen === "games") ? "bright" : "soft";
+    if (kind === this.kind) return; this.kind = kind; clearInterval(this.timer); this.step = 0;
+    const bright = kind === "bright", beat = bright ? 330 : 620;
+    this.timer = setInterval(() => {
+      if (this.muted || this.ctx.state !== "running") return;
+      const s = this.step++, ch = this.PROG[Math.floor(s / 8) % 4], p = [0,1,2,1,2,1,0,1][s % 8];
+      if (s % 8 === 0) this.note(ch[0] - 12, bright ? 1.6 : 3.2, .16);
+      this.note(ch[p] + (bright ? 12 : 0), bright ? 1.2 : 2.4, .11);
+      if (bright && s % 4 === 2) this.note(ch[2] + 19, 1.4, .06);
+    }, beat);
+  },
+  toggle() { this.muted = !this.muted; this.master.gain.setTargetAtTime(this.muted ? 0 : .35, this.ctx.currentTime, .15); $("#mute").textContent = this.muted ? "🔇" : "🔊"; }
+};
+$("#mute").onclick = () => Music.toggle();
 
 /* ---------- wrapped: stats ---------- */
 const cards = [`<div class="card in"><div class="eyebrow">Our Relationship</div><h1 style="font-size:clamp(2.5rem,10vw,6rem);margin:1rem 0">Wrapped</h1><p>Scroll down — here's how we've done. ↓</p></div>`];

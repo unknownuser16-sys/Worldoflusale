@@ -9,10 +9,16 @@
 :root{--wine:#2a0a14;--burg:#5a1428;--pink:#d9a0a8;--cream:#f6ecdc;--beige:#d8c3a5;--hot:#ff4f7b;--gold:#ffc46b;
 --serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:var(--wine);color:var(--cream);font-family:var(--sans)}
-body{background:radial-gradient(circle at 20% 10%,#7a1f3a,transparent 55%),radial-gradient(circle at 90% 90%,#3b1020,transparent 50%),var(--wine);transition:background 1s}
-body[data-mode=wrapped]{background:radial-gradient(circle at 15% 15%,#ff4f7b,transparent 50%),radial-gradient(circle at 85% 85%,#7b2ff7,transparent 55%),#2a0a3a}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--wine);color:var(--cream);font-family:var(--sans)}
 h1,h2,h3{font-family:var(--serif);font-weight:500}
+html[data-mode=wrapped],html[data-mode=wrapped] body{background:#04241d}
+.bgl{position:fixed;inset:0;height:100%;opacity:0;transition:opacity 1.4s;pointer-events:none}
+body[data-mode=story] #bgS,body[data-mode=wrapped] #bgW{opacity:1}
+#bgS{background:radial-gradient(circle at 20% 10%,#7a1f3a,transparent 55%),radial-gradient(circle at 90% 90%,#3b1020,transparent 50%),var(--wine)}
+/* emerald strata: tilted sedimentary bands + topographic contour lines + a crystal glint + rose glow */
+#bgW{background:linear-gradient(#0000 40%,#02140fcc),radial-gradient(ellipse at 15% 0%,#3fe3b044,transparent 55%),radial-gradient(ellipse at 90% 100%,#ff8fa338,transparent 50%),repeating-linear-gradient(172deg,#0a4d3c 0 38px,#0c5a46 38px 70px,#07382c 70px 120px,#0e6a51 120px 142px),#052b22}
+#bgW::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 82% 18%,#0000 0 26px,#ffffff0e 26px 27px)}
+#bgW::after{content:"";position:absolute;left:-6%;bottom:-4%;width:46vmax;height:46vmax;background:linear-gradient(150deg,#8ffbd633,#0000 60%);clip-path:polygon(18% 100%,34% 38%,50% 0,66% 40%,82% 100%)}
 .screen{position:fixed;inset:0;opacity:0;pointer-events:none;transform:scale(1.03);transition:opacity 1s,transform 1.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .screen.active{opacity:1;pointer-events:auto;transform:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
@@ -36,18 +42,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #story{justify-content:flex-start}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5rem 1.5rem 4rem;text-align:center;overflow:hidden}
 .slide.on{opacity:1;z-index:2}
-.slide .bg{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(28px) brightness(.4) saturate(1.2);transform:scale(1.1);transition:transform 9s linear}
-.slide.on .bg{transform:scale(1.3)}
-.photos{position:relative;display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:1.5rem;z-index:1}
-.photo{background:var(--cream);padding:.5rem .5rem 1.6rem;box-shadow:0 20px 50px #0008;transform:rotate(var(--r));width:min(62vw,300px);animation:float 7s ease-in-out infinite alternate}
-.photo:nth-child(2n){--r:3deg}.photo:nth-child(2n+1){--r:-2.5deg}
-.photo img,.photo .ph{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.photo .ph{background:linear-gradient(135deg,var(--burg),#9b3a55);display:grid;place-items:center;color:var(--cream);font-size:.7rem;letter-spacing:.15em;padding:1rem}
-@keyframes float{to{transform:rotate(var(--r)) translateY(-8px)}}
+.slide::before{content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:clamp(10rem,50vw,26rem);color:#ffffff0b;line-height:1}
+.orn{color:var(--pink);margin:.2rem 0 1rem;z-index:1;display:flex;align-items:center;gap:.8rem}.orn::before,.orn::after{content:"";width:3rem;height:1px;background:linear-gradient(90deg,#0000,var(--pink))}.orn::after{transform:scaleX(-1)}
 .slide .date{letter-spacing:.3em;font-size:.7rem;text-transform:uppercase;color:var(--gold);z-index:1}
-.slide h2{font-size:clamp(1.8rem,6vw,3.4rem);margin:.4rem 0 .8rem;z-index:1}
-.slide p{max-width:34rem;line-height:1.7;color:var(--beige);z-index:1}
-.slide.on .date,.slide.on h2,.slide.on p{animation:rise 1s .3s both}.slide.on h2{animation-delay:.5s}.slide.on p{animation-delay:.8s}
+.slide h2{font-size:clamp(2.2rem,8vw,4.2rem);margin:.4rem 0 .8rem;z-index:1}
+.slide p{max-width:34rem;font-size:1.1rem;line-height:1.8;color:var(--beige);z-index:1}
+.slide.on .date,.slide.on h2,.slide.on .orn,.slide.on p{animation:rise 1s .3s both}.slide.on h2{animation-delay:.5s}.slide.on .orn{animation-delay:.7s}.slide.on p{animation-delay:.9s}
 .arrow{position:absolute;top:50%;z-index:10;font-size:2rem;padding:1rem;opacity:.6}.arrow:hover{opacity:1}
 #prev{left:.2rem}#next{right:.2rem}
 #prog{position:absolute;top:calc(3.6rem + env(safe-area-inset-top));left:1rem;right:1rem;display:flex;gap:4px;z-index:10}
@@ -55,13 +55,13 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #prog i b{display:block;height:100%;width:0;background:var(--cream);transition:width .6s}
 #prog i.done b{width:100%}
 #storyEnd{position:absolute;bottom:1.5rem;z-index:10}
-/* MUTE */
-#mute{position:fixed;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom));z-index:30;display:none;width:42px;height:42px;border-radius:50%;background:#1a0710cc;backdrop-filter:blur(14px);border:1px solid #ffffff22;font-size:1.1rem}
 /* STATS */
-#stats{justify-content:flex-start;overflow-y:auto;scroll-snap-type:y mandatory;padding:0}
+#stats{justify-content:flex-start;overflow-y:auto;overscroll-behavior:none;scroll-snap-type:y mandatory;padding:0;counter-reset:c}
 .card{min-height:100vh;min-height:100dvh;width:100%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 1.5rem;opacity:0;transform:translateY(40px) scale(.97);transition:all .9s}
 .card.in{opacity:1;transform:none}
-.card .big{font-family:var(--sans);font-weight:800;font-size:clamp(4rem,22vw,10rem);line-height:1;background:linear-gradient(90deg,var(--gold),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{position:relative}
+.card::before{counter-increment:c;content:"STRATUM " counter(c,decimal-leading-zero);position:absolute;top:4.6rem;font-size:.6rem;letter-spacing:.35em;color:#9ff0d0aa}
+.card .big{font-family:var(--sans);font-weight:800;font-size:clamp(4rem,22vw,10rem);line-height:1;background:linear-gradient(90deg,#ffe3a3,#ff9fb5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .card .big.txt{font-size:clamp(1.6rem,7vw,3.4rem);font-family:var(--serif);font-weight:500;color:var(--cream);background:none;-webkit-text-fill-color:var(--cream);opacity:.85}
 .card h3{font-size:clamp(1.2rem,4vw,2rem);margin-top:.6rem}
 .card p{color:#fff9;max-width:30rem;margin-top:.8rem;line-height:1.6}
@@ -74,11 +74,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .tag{display:inline-block;padding:.35rem .9rem;border-radius:99px;background:var(--gold);color:#3a0a1a;font-weight:800;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase}
 .gbox h2{font-size:clamp(1.5rem,5vw,2.3rem);margin:1rem 0}
 .clue{color:var(--gold);font-style:italic;margin-bottom:1rem}
-.gimg{max-width:70%;max-height:30vh;border-radius:14px;margin-bottom:1rem;box-shadow:0 14px 40px #0006}
 .opts{display:grid;gap:.7rem}.opts.two{grid-template-columns:1fr 1fr}
 .opt{padding:1rem;border-radius:16px;background:#ffffff1f;border:2px solid transparent;font-weight:600;transition:all .25s}
 .opt:hover:not(:disabled){transform:scale(1.03);background:#ffffff33}
-.opt.right{background:#2ecc71;color:#06260f;animation:pop .5s}.opt.wrong{background:#ff5a5f55;animation:shake .4s}.opt.pick{border-color:var(--gold)}
+.opt.right{background:#ffe3a3;color:#04241d;animation:pop .5s}.opt.wrong{background:#ff5a5f55;animation:shake .4s}.opt.pick{border-color:var(--gold)}
 @keyframes pop{50%{transform:scale(1.1)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .msg{margin:1rem 0;min-height:1.5rem;font-weight:600;color:var(--gold)}
 .gbox input[type=text]{width:100%;padding:1rem;border-radius:14px;border:2px solid #fff4;background:#ffffff14;color:var(--cream);font:inherit;margin-bottom:.8rem}
@@ -87,11 +86,19 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .conf{position:fixed;pointer-events:none;z-index:50;font-size:1.4rem;animation:conf 1.4s forwards}
 @keyframes conf{to{transform:translate(var(--x),-60vh) rotate(360deg);opacity:0}}
 /* FINALE */
-#finale{padding:5rem 1.5rem 3rem;overflow-y:auto;justify-content:flex-start;text-align:center;background:radial-gradient(circle,#5a1428,#14040a)}
-#finale h1{font-size:clamp(2.2rem,8vw,4.5rem);margin:1rem 0}
-.letter{max-width:40rem;margin:1rem auto;padding:2rem;border-radius:6px;background:var(--cream);color:#3a1520;font-family:var(--serif);font-size:1.15rem;line-height:1.9;text-align:left;white-space:pre-wrap;box-shadow:0 30px 80px #000a}
+#finale{padding:0;overflow-y:auto;overscroll-behavior:none;justify-content:flex-start;text-align:center;background:radial-gradient(ellipse at 50% 0%,#a02a4a,transparent 62%),radial-gradient(ellipse at 50% 115%,#d9608a66,transparent 55%),#14040a}
+#finale::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 14vmax #000}
+.fin{position:relative;z-index:2;margin:auto;width:100%;max-width:42rem;padding:4.5rem 1.5rem 3rem}
+.screen.active .fin>*{animation:rise 1.4s both}.screen.active .fin>:nth-child(2){animation-delay:.4s}.screen.active .fin>:nth-child(3){animation-delay:.8s}.screen.active .fin>:nth-child(4){animation-delay:1.3s}.screen.active .fin>:nth-child(5){animation-delay:1.9s}.screen.active .fin>:nth-child(6){animation-delay:2.4s}
+.fin .heart{font-size:3.4rem;color:#ff6b94;text-shadow:0 0 30px #ff4f7b,0 0 70px #ff4f7b88}
+.fin h1{font-size:clamp(2.4rem,9vw,4.8rem);font-style:italic;line-height:1.1;margin:.6rem 0 1.2rem;background:linear-gradient(90deg,#ffe3a3,#ffb3c6,#ffe3a3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rule{height:1px;width:12rem;margin:0 auto 1.8rem;background:linear-gradient(90deg,#0000,var(--gold),#0000)}
+.letter{padding:2.2rem 1.8rem;border-radius:4px;background:linear-gradient(#f9efe0,#f0dfc8);color:#3a1520;font-family:var(--serif);font-size:1.15rem;line-height:1.9;text-align:left;white-space:pre-wrap;box-shadow:0 0 0 6px #ffffff12,0 30px 90px #000c,0 0 80px #ff4f7b33}
 .letter.todo{border:3px dashed var(--hot);font-weight:700}
-.strip{display:flex;gap:.8rem;overflow-x:auto;padding:1rem;max-width:100%}.strip .photo{flex:none;width:150px;animation:none}
+.sign{font-family:var(--serif);font-style:italic;font-size:1.5rem;margin:1.6rem 0 1.4rem;color:#ffd6e0}
+#petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.pt{position:absolute;bottom:-6vh;opacity:0;animation:drift var(--d) linear var(--w) infinite}
+@keyframes drift{10%{opacity:.85}100%{transform:translate(var(--dx),-112vh) rotate(360deg);opacity:0}}
 #toast{position:fixed;top:4rem;left:50%;transform:translateX(-50%);background:#000b;padding:.6rem 1.2rem;border-radius:99px;font-size:.8rem;z-index:99;opacity:0;transition:.4s;pointer-events:none;text-align:center}
 #toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
@@ -99,6 +106,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 </head>
 <body data-mode="story">
 
+<div id="bgS" class="bgl"></div><div id="bgW" class="bgl"></div>
 <div id="nav"></div>
 <div id="toast"></div>
 
@@ -127,8 +135,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <!-- FINALE -->
 <section class="screen" id="finale"></section>
 
-<button id="mute" aria-label="Mute or unmute music">🔊</button>
-
 <script>
 /* =====================================================================
    ✏️  EDIT ONLY THIS CONFIG BLOCK. Everything below it is the engine.
@@ -148,16 +154,12 @@ const CONFIG = {
   },
 
   // ---------- SECTION 1: MEMORIES ----------
-  // Add as many as you like. images = 1 or more file paths (e.g. "photos/beach1.jpg").
+  // Add as many as you like: copy a whole { ... }, line and paste it after another.
   memories: [
-    { title: "INSERT MEMORY TITLE HERE", date: "INSERT DATE HERE", description: "WRITE YOUR MEMORY DESCRIPTION HERE", images: ["INSERT IMAGE FILE PATH HERE"] },
-    { title: "INSERT MEMORY TITLE HERE", date: "INSERT DATE HERE", description: "WRITE YOUR MEMORY DESCRIPTION HERE", images: ["INSERT IMAGE FILE PATH HERE"] },
-    { title: "INSERT MEMORY TITLE HERE", date: "INSERT DATE HERE", description: "WRITE YOUR MEMORY DESCRIPTION HERE", images: ["INSERT IMAGE FILE PATH HERE", "INSERT 2ND IMAGE PATH (OPTIONAL)"] }
+    { title: "INSERT MEMORY TITLE HERE", date: "INSERT DATE HERE", description: "WRITE YOUR MEMORY DESCRIPTION HERE" },
+    { title: "INSERT MEMORY TITLE HERE", date: "INSERT DATE HERE", description: "WRITE YOUR MEMORY DESCRIPTION HERE" },
+    { title: "INSERT MEMORY TITLE HERE", date: "INSERT DATE HERE", description: "WRITE YOUR MEMORY DESCRIPTION HERE" }
   ],
-
-  // ---------- MUSIC ----------
-  // No files needed: the page plays its own soft piano. Set to false to turn it off completely.
-  music: true,
 
   // ---------- SECTION 2: STATS ----------
   // value: a NUMBER animates up. Text (or "INSERT ...") is shown as-is. suffix e.g. "+".
@@ -183,10 +185,10 @@ const CONFIG = {
   //       "trivia", "this" (This or That), "complete" (Complete the Memory)
   // options + answer (0 = first option, 1 = second...). Use answer: null for no right answer
   // (great for Who-is-more-likely and This-or-That: it just reveals the "reveal" line).
-  // image / clue are optional. "complete" uses answerText instead of options.
+  // clue is optional. "complete" uses answerText instead of options.
   games: [
     { type: "who",     question: "INSERT QUESTION ABOUT EACH OTHER", options: ["INSERT OPTION A", "INSERT OPTION B", "INSERT OPTION C", "INSERT OPTION D"], answer: 0, reveal: "INSERT FUN REVEAL LINE" },
-    { type: "memory",  question: "Which memory is this?", clue: "INSERT CLUE HERE", image: "", options: ["INSERT MEMORY A", "INSERT MEMORY B", "INSERT MEMORY C"], answer: 0, reveal: "INSERT REVEAL LINE" },
+    { type: "memory",  question: "Which memory is this?", clue: "INSERT CLUE HERE", options: ["INSERT MEMORY A", "INSERT MEMORY B", "INSERT MEMORY C"], answer: 0, reveal: "INSERT REVEAL LINE" },
     { type: "likely",  question: "Who is more likely to INSERT SCENARIO?", options: ["INSERT YOUR NAME", "INSERT HER NAME"], answer: null, reveal: "INSERT OPTIONAL REVEAL (who it really is!)" },
     { type: "trivia",  question: "INSERT RELATIONSHIP TRIVIA QUESTION", options: ["INSERT OPTION A", "INSERT OPTION B", "INSERT OPTION C", "INSERT OPTION D"], answer: 0, reveal: "INSERT REVEAL LINE" },
     { type: "this",    question: "INSERT THIS-OR-THAT PROMPT", options: ["INSERT THIS", "INSERT THAT"], answer: null, reveal: "INSERT OPTIONAL REVEAL" },
@@ -196,7 +198,6 @@ const CONFIG = {
   // ---------- FINAL SURPRISE ----------
   finale: {
     title: "INSERT CLOSING STATEMENT (e.g. 'Here's to us')",
-    photos: ["INSERT IMAGE FILE PATH HERE", "INSERT IMAGE FILE PATH HERE", "INSERT IMAGE FILE PATH HERE"],
     // Write the letter yourself. Line breaks are kept. Backticks `like this` allow multiple lines.
     message: `[INSERT YOUR FINAL PERSONAL MESSAGE HERE]`,
     signoff: "INSERT SIGN-OFF"
@@ -210,14 +211,12 @@ const $ = (s, r = document) => r.querySelector(s);
 const isPH = v => !v || /INSERT/i.test(v);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("show"), 3200); };
-const photo = src => `<div class="photo">${isPH(src) ? `<div class="ph">INSERT IMAGE HERE</div>` : `<img src="${esc(src)}" alt="" loading="lazy">`}</div>`;
 
 /* ---------- navigation ---------- */
 const STAGES = [["story","Our Story"],["stats","Wrapped"],["games","Games"],["finale","Finale"]];
 function go(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
-  document.body.dataset.mode = (id === "stats" || id === "games") ? "wrapped" : "story";
-  Music.mood(id);
+  document.documentElement.dataset.mode = document.body.dataset.mode = (id === "stats" || id === "games") ? "wrapped" : "story";
   const nav = $("#nav");
   nav.style.display = id === "intro" ? "none" : "flex";
   nav.innerHTML = STAGES.map(([k, l]) => `<button class="${k === id ? "on" : ""}" data-go="${k}">${l}</button>`).join("");
@@ -230,17 +229,13 @@ $("#nav").addEventListener("click", e => { const k = e.target.dataset.go; if (k)
 $("#introEyebrow").textContent = CONFIG.intro.eyebrow;
 $("#introTitle").textContent = CONFIG.intro.title;
 $("#introSub").textContent = CONFIG.intro.subtitle;
-$("#startBtn").onclick = () => { Music.start(); go("story"); show(0); };
+$("#startBtn").onclick = () => { go("story"); show(0); };
 
 /* ---------- slideshow ---------- */
 const mem = CONFIG.memories; let cur = 0;
-$("#slides").innerHTML = mem.map(m => {
-  const imgs = (m.images || [m.image]).filter(Boolean);
-  const bg = !isPH(imgs[0]) ? `style="background-image:url('${esc(imgs[0])}')"` : `style="background:linear-gradient(135deg,#5a1428,#2a0a14)"`;
-  return `<article class="slide"><div class="bg" ${bg}></div>
-    <div class="photos">${(imgs.length ? imgs : [""]).slice(0, 3).map(photo).join("")}</div>
-    <div class="date">${esc(m.date)}</div><h2>${esc(m.title)}</h2><p>${esc(m.description)}</p></article>`;
-}).join("");
+const tint = ["#8a2a48", "#6d1d3a", "#9c4a5f"];
+$("#slides").innerHTML = mem.map((m, i) => `<article class="slide" data-n="${String(i + 1).padStart(2, "0")}" style="background:radial-gradient(ellipse at 50% 40%,${tint[i % 3]}cc,transparent 70%)">
+  <div class="date">${esc(m.date)}</div><h2>${esc(m.title)}</h2><div class="orn">♥</div><p>${esc(m.description)}</p></article>`).join("");
 $("#prog").innerHTML = mem.map((_, i) => `<i data-i="${i}"><b></b></i>`).join("");
 function show(i) {
   cur = Math.max(0, Math.min(mem.length - 1, i));
@@ -260,41 +255,6 @@ addEventListener("keydown", e => {
 let tx = null;
 $("#story").addEventListener("touchstart", e => tx = e.touches[0].clientX, { passive: true });
 $("#story").addEventListener("touchend", e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); tx = null; });
-
-/* ---------- music: built-in soft piano (no audio files) ---------- */
-const Music = {
-  ctx: null, master: null, muted: false, timer: null, step: 0, kind: null,
-  PROG: [[57,60,64],[53,57,60],[48,52,55],[55,59,62]],            // Am - F - C - G
-  hz: m => 440 * Math.pow(2, (m - 69) / 12),
-  start() {
-    if (!CONFIG.music || this.ctx) return;
-    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    const c = this.ctx = new AC(); this.master = c.createGain(); this.master.gain.value = .35;
-    const d = c.createDelay(); d.delayTime.value = .38; const fb = c.createGain(); fb.gain.value = .4;
-    d.connect(fb); fb.connect(d); this.master.connect(c.destination); this.master.connect(d); d.connect(c.destination);
-    $("#mute").style.display = "block"; this.mood("story");
-  },
-  note(m, dur, vol) {
-    const c = this.ctx, t = c.currentTime, f = this.hz(m), g = c.createGain();
-    [["triangle", f, 1], ["sine", f * 2, .25]].forEach(([type, fr, k]) => { const o = c.createOscillator(); o.type = type; o.frequency.value = fr; const h = c.createGain(); h.gain.value = k; o.connect(h); h.connect(g); o.start(t); o.stop(t + dur + .1); });
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur); g.connect(this.master);
-  },
-  mood(screen) {
-    if (!this.ctx) return;
-    const kind = (screen === "stats" || screen === "games") ? "bright" : "soft";
-    if (kind === this.kind) return; this.kind = kind; clearInterval(this.timer); this.step = 0;
-    const bright = kind === "bright", beat = bright ? 330 : 620;
-    this.timer = setInterval(() => {
-      if (this.muted || this.ctx.state !== "running") return;
-      const s = this.step++, ch = this.PROG[Math.floor(s / 8) % 4], p = [0,1,2,1,2,1,0,1][s % 8];
-      if (s % 8 === 0) this.note(ch[0] - 12, bright ? 1.6 : 3.2, .16);
-      this.note(ch[p] + (bright ? 12 : 0), bright ? 1.2 : 2.4, .11);
-      if (bright && s % 4 === 2) this.note(ch[2] + 19, 1.4, .06);
-    }, beat);
-  },
-  toggle() { this.muted = !this.muted; this.master.gain.setTargetAtTime(this.muted ? 0 : .35, this.ctx.currentTime, .15); $("#mute").textContent = this.muted ? "🔇" : "🔊"; }
-};
-$("#mute").onclick = () => Music.toggle();
 
 /* ---------- wrapped: stats ---------- */
 const cards = [`<div class="card in"><div class="eyebrow">Our Relationship</div><h1 style="font-size:clamp(2.5rem,10vw,6rem);margin:1rem 0">Wrapped</h1><p>Scroll down — here's how we've done. ↓</p></div>`];
@@ -327,7 +287,7 @@ function round() {
   const box = $("#gbox");
   if (gi >= G.length) return results();
   const g = G[gi], two = g.options && g.options.length === 2;
-  const head = `<div class="gprog">ROUND ${gi + 1} OF ${G.length}</div><span class="tag">${NAMES[g.type] || g.type}</span><h2>${esc(g.question)}</h2>${g.clue ? `<div class="clue">${esc(g.clue)}</div>` : ""}${g.image && !isPH(g.image) ? `<img class="gimg" src="${esc(g.image)}" alt="">` : ""}`;
+  const head = `<div class="gprog">ROUND ${gi + 1} OF ${G.length}</div><span class="tag">${NAMES[g.type] || g.type}</span><h2>${esc(g.question)}</h2>${g.clue ? `<div class="clue">${esc(g.clue)}</div>` : ""}`;
   if (g.type === "complete") {
     box.innerHTML = head + `<input type="text" id="ans" placeholder="Type your guess…"><div class="row"><button class="btn" id="rv">Reveal</button></div><div class="msg" id="msg"></div><div class="row" id="after"></div>`;
     $("#rv").onclick = () => {
@@ -360,11 +320,10 @@ function results() {
 /* ---------- finale ---------- */
 (function () {
   const f = CONFIG.finale, todo = /INSERT YOUR FINAL/i.test(f.message);
-  $("#finale").innerHTML = `<div class="heart">❤️</div><h1>${esc(f.title)}</h1>
-    <div class="strip">${f.photos.map(photo).join("")}</div>
-    <div class="letter ${todo ? "todo" : ""}">${esc(f.message)}</div>
-    <p style="font-family:var(--serif);font-style:italic;font-size:1.4rem;margin:1rem">${esc(f.signoff)}</p>
-    <div class="row" style="margin:1rem 0 2rem"><button class="btn ghost" data-go2="games">← Back</button><button class="btn" data-go2="story">Replay our story ↺</button></div>`;
+  const hearts = Array.from({ length: 22 }, (_, i) => `<span class="pt" style="left:${Math.random() * 100}%;font-size:${.7 + Math.random() * 1.3}rem;--d:${9 + Math.random() * 9}s;--w:${-Math.random() * 14}s;--dx:${Math.random() * 120 - 60}px;color:${["#ff6b94", "#ffb3c6", "#ffe3a3"][i % 3]}">${i % 4 ? "♥" : "✦"}</span>`).join("");
+  $("#finale").innerHTML = `<div id="petals">${hearts}</div><div class="fin"><div class="heart">♥</div><h1>${esc(f.title)}</h1><div class="rule"></div>
+    <div class="letter ${todo ? "todo" : ""}">${esc(f.message)}</div><p class="sign">${esc(f.signoff)}</p>
+    <div class="row"><button class="btn ghost" data-go2="games">← Back</button><button class="btn" data-go2="story">Replay our story ↺</button></div></div>`;
   $("#finale").addEventListener("click", e => { const g = e.target.dataset.go2; if (g) go(g); });
 })();
 </script>
